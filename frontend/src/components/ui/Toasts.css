@@ -1,0 +1,17 @@
+.toasts{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  display:grid;
+  gap:10px;
+  z-index:60;
+}
+.toast{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 12px;
+  min-width:260px;
+}
+.toast__title{ font-weight:800; margin-bottom:4px; }
+.toast__text{ color:var(--muted); font-size:14px; }

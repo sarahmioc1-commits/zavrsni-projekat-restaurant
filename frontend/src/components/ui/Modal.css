@@ -1,0 +1,41 @@
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:grid;
+  place-items:center;
+  padding:24px;
+  z-index:50;
+}
+
+.modal{
+  width:min(720px,100%);
+  background:#0f0f0f;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+
+  /* ✅ KLJUČNO: modal ne smije biti viši od ekrana */
+  max-height: calc(100vh - 48px);
+  display:flex;
+  flex-direction:column;
+}
+
+.modal__header{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+  flex: 0 0 auto;
+}
+
+.modal__title{ font-size:20px; font-weight:900; }
+.modal__subtitle{ color:var(--muted); font-size:14px; margin-top:4px; }
+
+/* ✅ KLJUČNO: sadržaj se skrola */
+.modal__body{
+  overflow-y:auto;
+  padding-right: 6px; /* da scrollbar ne reže tekst */
+  flex: 1 1 auto;
+}

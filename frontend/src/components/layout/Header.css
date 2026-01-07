@@ -1,0 +1,42 @@
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:18px;
+}
+.brand{
+  font-size:56px;
+  margin:0;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+.tagline{
+  margin-top:6px;
+  color:var(--muted);
+  font-size:14px;
+}
+.header__actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.btn{
+  background:var(--panel);
+  color:var(--white);
+  border:1px solid var(--border2);
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+}
+.btn--primary{
+  background:var(--white);
+  color:var(--black);
+  border:1px solid var(--white);
+  font-weight:800;
+}
+.btn:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}

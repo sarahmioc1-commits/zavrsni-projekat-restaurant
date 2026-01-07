@@ -1,0 +1,15 @@
+:root{
+  --bg: #1e1e1e;
+  --panel: #111;
+  --panel2:#0b0b0b;
+  --text:#f2f2f2;
+  --muted:#bdbdbd;
+  --border:#2a2a2a;
+  --border2:#333;
+
+  --white:#fff;
+  --black:#111;
+
+  --radius: 14px;
+  --radius2: 10px;
+}
