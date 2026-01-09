@@ -9,22 +9,30 @@ import "./styles/variables.css";
 import App from "./App";
 import { AuthProvider } from "./context/AuthContext.jsx";
 
+const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+
 // DEBUG (da vidimo šta stvarno čita iz .env)
 console.log(
   "GOOGLE CLIENT ID RAW:",
-  JSON.stringify(import.meta.env.VITE_GOOGLE_CLIENT_ID),
+  JSON.stringify(googleClientId),
   "LEN:",
-  import.meta.env.VITE_GOOGLE_CLIENT_ID?.length
+  googleClientId?.length
+);
+
+const Root = (
+  <React.StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </BrowserRouter>
+  </React.StrictMode>
 );
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
-      <BrowserRouter>
-        <AuthProvider>
-          <App />
-        </AuthProvider>
-      </BrowserRouter>
-    </GoogleOAuthProvider>
-  </React.StrictMode>
+  googleClientId ? (
+    <GoogleOAuthProvider clientId={googleClientId}>{Root}</GoogleOAuthProvider>
+  ) : (
+    Root
+  )
 );

@@ -3,15 +3,20 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
 import Modal from "../Modal.jsx";
 import { authApi } from "../../../api/authApi";
+import { useAuth } from "../../../context/AuthContext.jsx";
 
 export default function LoginModal({ open, onClose, onSuccess }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { login } = useAuth();
 
   const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
+
+  const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+  const backTo = location.state?.from?.pathname || "/";
 
   useEffect(() => {
     if (!open) {
@@ -20,19 +25,19 @@ export default function LoginModal({ open, onClose, onSuccess }) {
     }
   }, [open]);
 
-  const backTo = location.state?.from?.pathname || "/";
-
   const handlePhoneLogin = async (e) => {
     e.preventDefault();
     setErr("");
     setLoading(true);
 
     try {
-      const res = await authApi.loginWithPhone({ phone, name: name?.trim() || "" });
+      const res = await authApi.login({
+        phone,
+        name: name?.trim() || "",
+      });
 
-      // očekujemo { token, user }
-      if (res?.token) localStorage.setItem("token", res.token);
-      if (res?.user) localStorage.setItem("user", JSON.stringify(res.user));
+      // ✅ update AuthContext + localStorage odmah
+      login(res);
 
       onSuccess?.(res);
       onClose?.();
@@ -54,8 +59,8 @@ export default function LoginModal({ open, onClose, onSuccess }) {
 
       const res = await authApi.loginWithGoogle({ idToken });
 
-      if (res?.token) localStorage.setItem("token", res.token);
-      if (res?.user) localStorage.setItem("user", JSON.stringify(res.user));
+      // ✅ update AuthContext + localStorage odmah
+      login(res);
 
       onSuccess?.(res);
       onClose?.();
@@ -70,16 +75,20 @@ export default function LoginModal({ open, onClose, onSuccess }) {
   return (
     <Modal open={open} onClose={onClose} title="Prijava" subtitle="Telefon ili Google (Gmail).">
       <div style={{ display: "grid", gap: 14 }}>
-        {/* GOOGLE LOGIN (GIS popup) */}
-        <div style={{ display: "flex", justifyContent: "center" }}>
-          <GoogleLogin
-            onSuccess={handleGoogleSuccess}
-            onError={() => setErr("Google prijava nije uspjela.")}
-            useOneTap={false}
-            // ključ: ovo mora biti popup način (GIS), ne redirect
-            ux_mode="popup"
-          />
-        </div>
+        {googleClientId ? (
+          <div style={{ display: "flex", justifyContent: "center" }}>
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={() => setErr("Google prijava nije uspjela.")}
+              useOneTap={false}
+              ux_mode="popup"
+            />
+          </div>
+        ) : (
+          <div style={{ color: "#ffcc66", fontSize: 13, lineHeight: 1.35 }}>
+            Google prijava nije podešena: fali <b>VITE_GOOGLE_CLIENT_ID</b> u frontend/.env
+          </div>
+        )}
 
         <div style={{ display: "flex", alignItems: "center", gap: 10, opacity: 0.7 }}>
           <div style={{ height: 1, background: "rgba(255,255,255,0.12)", flex: 1 }} />
@@ -87,7 +96,6 @@ export default function LoginModal({ open, onClose, onSuccess }) {
           <div style={{ height: 1, background: "rgba(255,255,255,0.12)", flex: 1 }} />
         </div>
 
-        {/* PHONE LOGIN */}
         <form onSubmit={handlePhoneLogin} style={{ display: "grid", gap: 12 }}>
           <label style={{ display: "grid", gap: 6 }}>
             <span>Telefon *</span>
