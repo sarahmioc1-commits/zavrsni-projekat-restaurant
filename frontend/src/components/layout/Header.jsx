@@ -2,54 +2,44 @@ import "./Header.css";
 import { useAuth } from "../../context/AuthContext.jsx";
 
 export default function Header({
-  onOpenReservation,
   onOpenCart,
   onOpenLogin,
   onOpenMyOrders,
-  onOpenMyReservations, // ⬅️ DODANO
+  onOpenMyReservations,
 }) {
   const { user, logout } = useAuth();
 
   return (
     <header className="header">
-      <div>
+      <div className="brandWrap">
         <h1 className="brand">ForkFlow</h1>
-        <div className="tagline">Meni • Dostava • Rezervacije</div>
       </div>
 
-      <div className="header__actions">
+      <nav className="header__actions" aria-label="Glavna navigacija">
         {!user ? (
-          <button className="btn" onClick={onOpenLogin}>
+          <button className="btn btn--ghost" onClick={onOpenLogin}>
             Prijavi se
           </button>
         ) : (
           <>
-            <div style={{ color: "var(--muted)", fontSize: 14 }}>
-              Ulogovana: <b>{user.name || user.phone}</b>
-            </div>
-
-            <button className="btn" onClick={onOpenMyOrders}>
+            <button className="btn btn--ghost" onClick={onOpenMyOrders}>
               Moje narudžbe
             </button>
 
-            <button className="btn" onClick={onOpenMyReservations}>
+            <button className="btn btn--ghost" onClick={onOpenMyReservations}>
               Moje rezervacije
             </button>
 
-            <button className="btn" onClick={logout}>
+            <button className="btn btn--ghost" onClick={logout}>
               Odjava
             </button>
           </>
         )}
 
-        <button className="btn btn--primary" onClick={onOpenReservation}>
-          Rezerviši sto
-        </button>
-
-        <button className="btn" onClick={onOpenCart}>
+        <button className="btn btn--primary" onClick={onOpenCart}>
           Korpa
         </button>
-      </div>
+      </nav>
     </header>
   );
 }

@@ -1,47 +1,205 @@
-* {
-  box-sizing: border-box;
-}
+/* =========================
+   GLOBAL RESET + BASE
+   ========================= */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
 
-html,
-body {
-  height: 100%;
+:root {
+  /* fallback ako ne definiraš u variables.css */
+  --bg: #0b0b0c;
+  --text: #f5f5f7;
+  --muted: #a1a1aa;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.12);
+
+  /* “restaurant accent” (toplo-zlatni) */
+  --brand: #f7c948;           /* gold */
+  --brand2: #ff7a59;          /* warm coral (sekundarni) */
+  --ring: rgba(247,201,72,0.28);
+
+  --radius: 18px;
+  --radius2: 12px;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.45);
+  --shadow-md: 0 10px 30px rgba(0,0,0,0.50);
+  --shadow-lg: 0 18px 60px rgba(0,0,0,0.55);
+
+  --transition-fast: 0.14s ease;
+  --transition: 0.22s ease;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--text);
 
-  /* ✅ MODERNI FONT */
+  /* FONT: premium app feel */
   font-family: "Plus Jakarta Sans",
+    ui-sans-serif,
     system-ui,
     -apple-system,
-    BlinkMacSystemFont,
     "Segoe UI",
     Roboto,
     Arial,
     sans-serif;
+
+  /* BACKGROUND: modern restaurant */
+  background:
+    radial-gradient(1200px 800px at 15% 10%, rgba(247,201,72,0.12), transparent 55%),
+    radial-gradient(900px 650px at 85% 15%, rgba(255,122,89,0.10), transparent 55%),
+    radial-gradient(900px 700px at 50% 85%, rgba(255,255,255,0.05), transparent 60%),
+    linear-gradient(180deg, #070708 0%, #0b0b0c 55%, #070708 100%);
+
+  /* smooth */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+
+  overflow-x: hidden;
 }
 
+/* suptilni "grain" overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,255,255,0.06), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(255,255,255,0.04), transparent 45%),
+    linear-gradient(0deg, rgba(255,255,255,0.03), rgba(255,255,255,0.03));
+  opacity: 0.25;
+  mix-blend-mode: overlay;
+}
+
+/* LINKS */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* INPUTI */
+/* SELECTION */
+::selection {
+  background: rgba(247,201,72,0.22);
+  color: var(--text);
+}
+
+/* SCROLL */
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.10);
+  border-radius: 999px;
+  border: 3px solid rgba(0,0,0,0);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
+
+/* =========================
+   INPUTS (profi)
+   ========================= */
+.input,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
 .input {
   width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: 11px 12px;
+  border-radius: var(--radius2);
   border: 1px solid var(--border2);
-  background: var(--panel2);
-  color: var(--white);
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
   outline: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition-fast);
+}
 
-  font-family: inherit; /* bitno */
+.input:focus {
+  border-color: rgba(247,201,72,0.55);
+  box-shadow: 0 0 0 4px var(--ring), inset 0 0 0 1px rgba(255,255,255,0.02);
 }
 
 textarea.input {
   min-height: 96px;
   resize: vertical;
+}
+
+/* =========================
+   BUTTONS (klik feel)
+   ========================= */
+.btn {
+  border: 1px solid var(--border2);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    transform var(--transition-fast),
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    filter var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.18);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+  transform: translateY(0px) scale(0.98);
+  filter: brightness(1.02);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--ring), var(--shadow-md);
+  border-color: rgba(247,201,72,0.55);
+}
+
+.btn--primary {
+  border: 1px solid rgba(247,201,72,0.35);
+  background:
+    linear-gradient(135deg, rgba(247,201,72,0.95) 0%, rgba(255,122,89,0.85) 100%);
+  color: #0b0b0c;
+  font-weight: 800;
+}
+
+.btn--primary:hover {
+  border-color: rgba(247,201,72,0.55);
+  box-shadow: 0 0 0 1px rgba(247,201,72,0.15), var(--shadow-lg);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================
+   “CARD” HELPER (ako koristiš inline stilove)
+   ========================= */
+.card {
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.04);
 }

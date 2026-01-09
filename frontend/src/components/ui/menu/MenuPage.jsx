@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { menuApi } from "../../../api/menuApi";
 import MenuFilters from "./MenuFilters";
-import MenuCard from "./MenuCard";
 import "./MenuPage.css";
 
 const CATEGORY_ORDER = ["PIZZA", "ROŠTILJ", "PASTA", "SALATA", "DESERT", "PIĆE", "OSTALO"];
@@ -22,14 +21,14 @@ export default function MenuPage({ onAddToCart, pushToast }) {
 
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("SVE");
-  const [sortBy, setSortBy] = useState("POPULAR"); // POPULAR/PRICE_ASC/PRICE_DESC/NAME
+  const [sortBy, setSortBy] = useState("POPULAR");
 
   useEffect(() => {
     (async () => {
       try {
         const data = await menuApi.list();
         setItems(Array.isArray(data) ? data : []);
-      } catch (e) {
+      } catch {
         pushToast("error", "Greška pri učitavanju menija.");
       } finally {
         setLoading(false);
@@ -47,60 +46,49 @@ export default function MenuPage({ onAddToCart, pushToast }) {
     const q = query.trim().toLowerCase();
 
     if (q) {
-      list = list.filter((i) => {
-        const n = (i.name || "").toLowerCase();
-        const d = (i.description || "").toLowerCase();
-        return n.includes(q) || d.includes(q);
-      });
+      list = list.filter((i) =>
+        (i.name || "").toLowerCase().includes(q) ||
+        (i.description || "").toLowerCase().includes(q)
+      );
     }
 
-    if (category !== "SVE") list = list.filter((i) => (i.category || "OSTALO") === category);
+    if (category !== "SVE") {
+      list = list.filter((i) => (i.category || "OSTALO") === category);
+    }
 
     if (sortBy === "PRICE_ASC") list.sort((a, b) => (a.price || 0) - (b.price || 0));
     if (sortBy === "PRICE_DESC") list.sort((a, b) => (b.price || 0) - (a.price || 0));
-    if (sortBy === "NAME")
-      list.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "bs"));
+    if (sortBy === "NAME") {
+      list.sort((a, b) =>
+        String(a.name || "").localeCompare(String(b.name || ""), "bs")
+      );
+    }
 
     return list;
   }, [items, query, category, sortBy]);
 
   const grouped = useMemo(() => {
     if (category !== "SVE") {
-      const cat = category || "OSTALO";
-      return [
-        {
-          cat,
-          label: CATEGORY_LABELS[cat] ?? cat,
-          items: filtered,
-        },
-      ];
+      return [{
+        cat: category,
+        label: CATEGORY_LABELS[category] ?? category,
+        items: filtered,
+      }];
     }
 
-    const groups = CATEGORY_ORDER.map((cat) => ({
-      cat,
-      label: CATEGORY_LABELS[cat] ?? cat,
-      items: filtered.filter((i) => (i.category || "OSTALO") === cat),
-    })).filter((g) => g.items.length > 0);
-
-    const known = new Set(CATEGORY_ORDER);
-    const extraCats = Array.from(new Set(filtered.map((i) => i.category).filter(Boolean))).filter(
-      (c) => !known.has(c)
-    );
-
-    for (const c of extraCats) {
-      const extraItems = filtered.filter((i) => i.category === c);
-      if (extraItems.length) {
-        groups.push({ cat: c, label: CATEGORY_LABELS[c] ?? c, items: extraItems });
-      }
-    }
-
-    return groups;
+    return CATEGORY_ORDER
+      .map((cat) => ({
+        cat,
+        label: CATEGORY_LABELS[cat] ?? cat,
+        items: filtered.filter((i) => (i.category || "OSTALO") === cat),
+      }))
+      .filter((g) => g.items.length > 0);
   }, [filtered, category]);
 
   if (loading) return <p>Učitavanje menija...</p>;
 
   return (
-    <div className="card">
+    <div className="menu-fine">
       <MenuFilters
         query={query}
         setQuery={setQuery}
@@ -112,20 +100,43 @@ export default function MenuPage({ onAddToCart, pushToast }) {
         count={filtered.length}
       />
 
-      {filtered.length === 0 ? <p className="muted">Nema stavki u meniju.</p> : null}
-
-      {/* SEKCIJE JEDNA ISPOD DRUGE + LISTA STAVKI */}
       {grouped.map((group) => (
-        <section key={group.cat} className="menu-section">
-          <div className="menu-section-header">
-            <h3 className="menu-section-title">{group.label}</h3>
-            <span className="menu-section-count">{group.items.length} stavki</span>
+        <section key={group.cat} className="menu-section-fine">
+          <div className="menu-section-head">
+            <span className="menu-ornament">✦ ✦ ✦</span>
+            <h2>{group.label}</h2>
           </div>
 
-          {/* umjesto grid -> lista */}
-          <div className="menu-list">
+          <div className="menu-columns">
             {group.items.map((item) => (
-              <MenuCard key={item._id} item={item} onAdd={() => onAddToCart(item)} />
+              <div key={item._id} className="menu-row">
+                <div className="menu-row-left">
+                  <div className="menu-thumb">
+                    {item.imageUrl ? (
+                      <img src={item.imageUrl} alt={item.name} />
+                    ) : (
+                      <div className="menu-thumb-placeholder" />
+                    )}
+                  </div>
+
+                  <div className="menu-info">
+                    <div className="menu-name">{item.name}</div>
+                    {item.description && (
+                      <div className="menu-desc">{item.description}</div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="menu-row-right">
+                  <div className="menu-price">{item.price?.toFixed(2)} KM</div>
+                  <button
+                    className="btn btn--primary"
+                    onClick={() => onAddToCart(item)}
+                  >
+                    Dodaj
+                  </button>
+                </div>
+              </div>
             ))}
           </div>
         </section>

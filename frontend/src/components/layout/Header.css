@@ -1,41 +1,61 @@
 .header{
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:16px;
-  margin-bottom:18px;
+
+  padding: 18px 12px;
+  background: transparent;
 }
+
+.brandWrap{
+  display:flex;
+  align-items:center;
+}
+
 .brand{
-  font-size:56px;
+  font-size:48px;
   margin:0;
-  font-weight:800;
+  font-weight:900;
   letter-spacing:-1px;
+  color: #fff;
+  line-height: 1;
 }
-.tagline{
-  margin-top:6px;
-  color:var(--muted);
-  font-size:14px;
-}
+
 .header__actions{
   display:flex;
-  gap:10px;
+  align-items:center;
+  gap:12px;
   flex-wrap:wrap;
 }
+
 .btn{
-  background:var(--panel);
-  color:var(--white);
-  border:1px solid var(--border2);
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.35);
   padding:10px 14px;
-  border-radius:10px;
+  border-radius:12px;
   cursor:pointer;
-  font-weight:700;
-}
-.btn--primary{
-  background:var(--white);
-  color:var(--black);
-  border:1px solid var(--white);
   font-weight:800;
+  backdrop-filter: blur(8px);
 }
+
+.btn--primary{
+  background: #fff;
+  color: #111;
+  border: 1px solid #fff;
+}
+
+.btn--ghost{
+  background: transparent;
+}
+
 .btn:disabled{
   opacity:.55;
   cursor:not-allowed;

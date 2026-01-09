@@ -10,6 +10,7 @@ import orderRoutes from "./routes/orderRoutes.js";
 import reservationRoutes from "./routes/reservationRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
+import reviewRoutes from "./routes/reviewRoutes.js"; // ✅ DODANO
 
 connectDB();
 
@@ -25,6 +26,7 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/reservations", reservationRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/payments", paymentRoutes);
+app.use("/api/reviews", reviewRoutes); // ✅ DODANO
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server radi na portu ${PORT}`));

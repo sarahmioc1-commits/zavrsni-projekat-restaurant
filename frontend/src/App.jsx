@@ -25,6 +25,15 @@ import AddToCartModal from "./components/ui/menu/AddToCartModal.jsx";
 
 import StripeCheckoutModal from "./components/ui/payments/StripeCheckoutModal.jsx";
 
+function LoginRoute({ pushToast }) {
+  const navigate = useNavigate();
+  return (
+    <div style={{ padding: "48px 24px", minHeight: "100vh" }}>
+      <LoginModal open={true} onClose={() => navigate("/")} pushToast={pushToast} />
+    </div>
+  );
+}
+
 export default function App() {
   const navigate = useNavigate();
 
@@ -32,7 +41,6 @@ export default function App() {
 
   const [cartOpen, setCartOpen] = useState(false);
   const [reservationOpen, setReservationOpen] = useState(false);
-  const [loginOpen, setLoginOpen] = useState(false);
   const [myOrdersOpen, setMyOrdersOpen] = useState(false);
   const [myReservationsOpen, setMyReservationsOpen] = useState(false);
 
@@ -41,7 +49,6 @@ export default function App() {
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [activeItem, setActiveItem] = useState(null);
 
-  // ✅ NOVO: Stripe modal state
   const [cardPayOpen, setCardPayOpen] = useState(false);
   const [cardOrderId, setCardOrderId] = useState("");
 
@@ -59,12 +66,10 @@ export default function App() {
       if (e.key !== "Escape") return;
       setCartOpen(false);
       setReservationOpen(false);
-      setLoginOpen(false);
       setMyOrdersOpen(false);
       setMyReservationsOpen(false);
       setAddModalOpen(false);
       setActiveItem(null);
-
       setCardPayOpen(false);
       setCardOrderId("");
     };
@@ -118,7 +123,9 @@ export default function App() {
 
   const openAddModal = (item) => {
     const hasAddons =
-      !!item?.addonsEnabled && Array.isArray(item?.addons) && item.addons.length > 0;
+      !!item?.addonsEnabled &&
+      Array.isArray(item?.addons) &&
+      item.addons.length > 0;
 
     if (!hasAddons) {
       addToCart({
@@ -163,10 +170,9 @@ export default function App() {
     }
   };
 
-  // ✅ kad Cart napravi order sa CARD, otvori Stripe checkout
   const startCardPayment = (orderId) => {
     if (!orderId) {
-      pushToast("error", "Ne mogu pokrenuti plaćanje (nema orderId).");
+      pushToast("error", "Ne mogu pokrenuti plaćanje.");
       return;
     }
     setCardOrderId(orderId);
@@ -174,18 +180,19 @@ export default function App() {
   };
 
   return (
-    <div style={{ padding: "48px 24px", minHeight: "100vh" }}>
+    <div style={{ minHeight: "100vh" }}>
       <Toasts toasts={toasts} />
 
       <Routes>
+        <Route path="/login" element={<LoginRoute pushToast={pushToast} />} />
+
         <Route
           path="/"
           element={
-            <Container>
+            <>
               <Header
-                onOpenReservation={() => setReservationOpen(true)}
                 onOpenCart={() => setCartOpen(true)}
-                onOpenLogin={() => setLoginOpen(true)}
+                onOpenLogin={() => navigate("/login")}
                 onOpenMyOrders={() => setMyOrdersOpen(true)}
                 onOpenMyReservations={() => setMyReservationsOpen(true)}
               />
@@ -193,9 +200,8 @@ export default function App() {
               <HomePage
                 onGoMenu={() => navigate("/menu")}
                 onOpenReservation={() => setReservationOpen(true)}
-                onOpenCart={() => setCartOpen(true)}
               />
-            </Container>
+            </>
           }
         />
 
@@ -204,9 +210,8 @@ export default function App() {
           element={
             <Container>
               <Header
-                onOpenReservation={() => setReservationOpen(true)}
                 onOpenCart={() => setCartOpen(true)}
-                onOpenLogin={() => setLoginOpen(true)}
+                onOpenLogin={() => navigate("/login")}
                 onOpenMyOrders={() => setMyOrdersOpen(true)}
                 onOpenMyReservations={() => setMyReservationsOpen(true)}
               />
@@ -242,7 +247,7 @@ export default function App() {
             setCart={setCart}
             pushToast={pushToast}
             onClose={() => setCartOpen(false)}
-            onOpenLogin={() => setLoginOpen(true)}
+            onOpenLogin={() => navigate("/login")}
             onStartCardPayment={startCardPayment}
           />
         </Modal>
@@ -265,7 +270,7 @@ export default function App() {
               setCardPayOpen(false);
               setCardOrderId("");
               setCartOpen(false);
-              setCart([]); // korpa se smatra završena nakon plaćanja
+              setCart([]);
             }}
           />
         </Modal>
@@ -277,28 +282,12 @@ export default function App() {
           subtitle="Popunite podatke i pošaljite rezervaciju."
           onClose={() => setReservationOpen(false)}
         >
-          <ReservationForm
-            onCancel={() => setReservationOpen(false)}
-            onSubmit={async (data) => {
-              await submitReservation(data);
-            }}
-          />
+          <ReservationForm onCancel={() => setReservationOpen(false)} onSubmit={submitReservation} />
         </Modal>
       )}
 
-      <MyOrdersModal
-        open={myOrdersOpen}
-        onClose={() => setMyOrdersOpen(false)}
-        pushToast={pushToast}
-      />
-
-      <MyReservationsModal
-        open={myReservationsOpen}
-        onClose={() => setMyReservationsOpen(false)}
-        pushToast={pushToast}
-      />
-
-      <LoginModal open={loginOpen} onClose={() => setLoginOpen(false)} pushToast={pushToast} />
+      <MyOrdersModal open={myOrdersOpen} onClose={() => setMyOrdersOpen(false)} pushToast={pushToast} />
+      <MyReservationsModal open={myReservationsOpen} onClose={() => setMyReservationsOpen(false)} pushToast={pushToast} />
     </div>
   );
 }

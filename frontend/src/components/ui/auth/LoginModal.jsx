@@ -1,100 +1,118 @@
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { GoogleLogin } from "@react-oauth/google";
 import Modal from "../Modal.jsx";
 import { authApi } from "../../../api/authApi";
-import { useAuth } from "../../../context/AuthContext.jsx";
 
-export default function LoginModal({ open, onClose, pushToast }) {
-  const { login } = useAuth();
+export default function LoginModal({ open, onClose, onSuccess }) {
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState("");
 
   useEffect(() => {
-    if (open) {
-      setPhone("");
-      setName("");
+    if (!open) {
+      setErr("");
       setLoading(false);
     }
   }, [open]);
 
-  const handleClose = () => {
-    setPhone("");
-    setName("");
-    setLoading(false);
-    onClose?.();
-  };
+  const backTo = location.state?.from?.pathname || "/";
 
-  const submit = async (e) => {
+  const handlePhoneLogin = async (e) => {
     e.preventDefault();
-
-    const cleanPhone = phone.trim();
-    const cleanName = name.trim();
-
-    if (!cleanPhone) {
-      pushToast?.("error", "Unesite broj telefona.");
-      return;
-    }
+    setErr("");
+    setLoading(true);
 
     try {
-      setLoading(true);
-      const data = await authApi.login({ phone: cleanPhone, name: cleanName });
-      login(data);
-      pushToast?.("success", `Prijavljena: ${data.user?.name || data.user?.phone}`);
-      handleClose();
-    } catch (err) {
-      pushToast?.("error", err.message || "Greška pri prijavi.");
+      const res = await authApi.loginWithPhone({ phone, name: name?.trim() || "" });
+
+      // očekujemo { token, user }
+      if (res?.token) localStorage.setItem("token", res.token);
+      if (res?.user) localStorage.setItem("user", JSON.stringify(res.user));
+
+      onSuccess?.(res);
+      onClose?.();
+      navigate(backTo, { replace: true });
+    } catch (error) {
+      setErr(error?.message || "Neuspješna prijava.");
     } finally {
       setLoading(false);
     }
   };
 
-  if (!open) return null;
+  const handleGoogleSuccess = async (credentialResponse) => {
+    setErr("");
+    setLoading(true);
+
+    try {
+      const idToken = credentialResponse?.credential;
+      if (!idToken) throw new Error("Google token nije stigao (credential missing).");
+
+      const res = await authApi.loginWithGoogle({ idToken });
+
+      if (res?.token) localStorage.setItem("token", res.token);
+      if (res?.user) localStorage.setItem("user", JSON.stringify(res.user));
+
+      onSuccess?.(res);
+      onClose?.();
+      navigate(backTo, { replace: true });
+    } catch (error) {
+      setErr(error?.message || "Google prijava nije uspjela.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
-    <Modal
-      title="Prijava"
-      subtitle="Unesite telefon (i ime opcionalno)."
-      onClose={handleClose}
-    >
-      <form
-        onSubmit={submit}
-        style={{ marginTop: 12, display: "grid", gap: 10 }}
-        autoComplete="off"
-      >
-        <div style={{ display: "grid", gap: 6 }}>
-          <label style={{ fontSize: 13, color: "var(--muted)" }}>Telefon *</label>
-          <input
-            className="input"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            autoFocus
-            inputMode="tel"
-            autoComplete="new-password"
-            name="login_phone"
+    <Modal open={open} onClose={onClose} title="Prijava" subtitle="Telefon ili Google (Gmail).">
+      <div style={{ display: "grid", gap: 14 }}>
+        {/* GOOGLE LOGIN (GIS popup) */}
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <GoogleLogin
+            onSuccess={handleGoogleSuccess}
+            onError={() => setErr("Google prijava nije uspjela.")}
+            useOneTap={false}
+            // ključ: ovo mora biti popup način (GIS), ne redirect
+            ux_mode="popup"
           />
         </div>
 
-        <div style={{ display: "grid", gap: 6 }}>
-          <label style={{ fontSize: 13, color: "var(--muted)" }}>Ime (opcionalno)</label>
-          <input
-            className="input"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            autoComplete="off"
-            name="login_name"
-          />
+        <div style={{ display: "flex", alignItems: "center", gap: 10, opacity: 0.7 }}>
+          <div style={{ height: 1, background: "rgba(255,255,255,0.12)", flex: 1 }} />
+          <div>ILI</div>
+          <div style={{ height: 1, background: "rgba(255,255,255,0.12)", flex: 1 }} />
         </div>
 
-        <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", marginTop: 6 }}>
-          <button type="button" className="btn" onClick={handleClose} disabled={loading}>
-            Odustani
+        {/* PHONE LOGIN */}
+        <form onSubmit={handlePhoneLogin} style={{ display: "grid", gap: 12 }}>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span>Telefon *</span>
+            <input
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="npr. 061/123-456"
+              required
+            />
+          </label>
+
+          <label style={{ display: "grid", gap: 6 }}>
+            <span>Ime (opcionalno)</span>
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="npr. Sarah" />
+          </label>
+
+          {err ? (
+            <div style={{ color: "#ff6b6b", fontSize: 14, lineHeight: 1.3 }}>{err}</div>
+          ) : null}
+
+          <button type="submit" disabled={loading} style={{ marginTop: 6 }}>
+            {loading ? "Prijavljujem..." : "Nastavi"}
           </button>
-          <button type="submit" className="btn btn--primary" disabled={loading}>
-            {loading ? "Prijava..." : "Nastavi"}
-          </button>
-        </div>
-      </form>
+        </form>
+      </div>
     </Modal>
   );
 }

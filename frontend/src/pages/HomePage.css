@@ -1,0 +1,176 @@
+/* HERO */
+.hero{
+  position: relative;
+  min-height: 92vh;
+  width: 100%;
+  background: url("/hero-food.jpg") center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__overlay{
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.70) 100%),
+    radial-gradient(ellipse at center, rgba(0,0,0,.15), rgba(0,0,0,.35));
+}
+
+.hero__content{
+  position: relative;
+  color: #fff;
+  max-width: 640px;
+
+  /* ključno: poravnanje kao Delizus (lijevo, ne centar) */
+  text-align: left;
+  margin-left: 0;
+
+  /* malo “disanja” ispod headera */
+  padding-top: 110px;
+}
+
+.hero__subtitle{
+  display: inline-block;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 10px;
+}
+
+.hero__title{
+  font-family: Georgia, serif;
+  font-size: 68px;
+  line-height: 1.02;
+  margin: 0 0 14px;
+}
+
+.hero__text{
+  opacity: .9;
+  max-width: 460px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.hero__actions{
+  margin-top: 26px;
+}
+
+/* BOOKING (kartice) */
+.booking{
+  padding: 110px 0;
+  background: #0f0f0f;
+}
+
+.booking__grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.booking__card{
+  background: linear-gradient(180deg, rgba(21,21,21,1), rgba(16,16,16,1));
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+  padding: 42px;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+
+.booking__card:hover{
+  transform: translateY(-4px);
+  border-color: rgba(201,168,106,0.35);
+  box-shadow: 0 14px 55px rgba(0,0,0,.45);
+}
+
+.booking__label{
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  color: #c9a86a;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.booking__card h2{
+  font-family: Georgia, serif;
+  font-size: 40px;
+  margin: 0 0 16px;
+  color: #fff;
+}
+
+.booking__italic{
+  font-style: italic;
+  color: #c9a86a;
+  display: block;
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
+.booking__card p{
+  color: rgba(255,255,255,0.75);
+  line-height: 1.75;
+  margin: 0 0 16px;
+}
+
+/* REVIEWS */
+.reviews{
+  padding: 110px 0;
+}
+
+.reviews h2{
+  text-align: center;
+  font-family: Georgia, serif;
+  margin-bottom: 32px;
+}
+
+.reviews__grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.review{
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 20px;
+  background: #121212;
+}
+
+.review__stars{
+  color: #c9a86a;
+  margin: 6px 0;
+}
+
+.review__form{
+  margin-top: 32px;
+  display: flex;
+  gap: 12px;
+}
+
+.reviews .input,
+.reviews select.input{
+  background: #151515;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.reviews .input::placeholder{
+  color: rgba(255,255,255,0.45);
+}
+
+.reviews select.input option{
+  background: #151515;
+  color: #fff;
+}
+
+/* responsive */
+@media (max-width: 900px){
+  .hero__title{ font-size: 54px; }
+  .hero__content{ padding-top: 96px; }
+
+  .booking__grid{ grid-template-columns: 1fr; }
+  .booking__card{ padding: 28px; }
+}
