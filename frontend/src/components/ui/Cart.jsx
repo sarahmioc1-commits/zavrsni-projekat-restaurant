@@ -6,9 +6,11 @@ export default function Cart({
   cart,
   setCart,
   onClose,
+  onRequestClose,
   pushToast,
   onOpenLogin,
-  onStartCardPayment, // ✅ NOVO
+  onGoMenu,
+  onStartCardPayment, // NOVO
 }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -60,13 +62,15 @@ export default function Cart({
 
     const token = localStorage.getItem("token");
     if (!token) {
-      pushToast?.("info", "Prijavi se prije slanja narudžbe.");
+      pushToast?.("info", "Please log in before placing an order.");
       onOpenLogin?.();
       return;
     }
 
     try {
       setSubmitting(true);
+
+      const finalPaymentMethod = type === "PICKUP" ? "COD" : paymentMethod;
 
       const payload = {
         customer: {
@@ -89,39 +93,66 @@ export default function Cart({
           note: i.note || "",
         })),
 
-        paymentMethod, // ✅ COD | CARD
+        paymentMethod: finalPaymentMethod, // COD | CARD
         total: Number(total.toFixed(2)),
       };
 
       const created = await ordersApi.create(payload);
 
-      if (paymentMethod === "CARD") {
-        pushToast?.("success", "Narudžba kreirana. Otvaram plaćanje karticom...");
-        onStartCardPayment?.(created?._id || created?.id);
-        return;
-      }
-
-      pushToast?.("success", "Narudžba je poslana.");
       setCart([]);
-
       setName("");
       setPhone("");
       setType("DELIVERY");
       setAddress("");
       setPaymentMethod("COD");
 
+      if (finalPaymentMethod === "CARD") {
+        onStartCardPayment?.(created?._id || created?.id);
+        onClose?.();
+        return;
+      }
+
+      pushToast?.("success", "Order submitted.");
       onClose?.();
     } catch (e) {
-      pushToast?.("error", e?.message || "Greška pri slanju narudžbe.");
+      pushToast?.("error", e?.message || "Error submitting the order.");
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div>
+    <div className="cartCard">
       {cart.length === 0 ? (
-        <div style={{ color: "var(--muted)", fontSize: 14 }}>Korpa je prazna.</div>
+        <div className="cartEmpty">
+          <div className="cartEmpty__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M6 7h12l1 14H5L6 7Z"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M9 7a3 3 0 0 1 6 0"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+          <div className="cartEmpty__title">Your cart is empty</div>
+          <div className="cartEmpty__text">
+            Add your favorite dishes to the cart and finish your order.
+          </div>
+          <button className="btn btn--primary cartEmpty__btn" onClick={onGoMenu || onClose}>
+            View menu
+          </button>
+        </div>
       ) : (
         <>
           {cart.map((i) => {
@@ -134,12 +165,12 @@ export default function Cart({
                   <div className="cartName">{i.name}</div>
 
                   <div className="cartMeta">
-                    {unit.toFixed(2)} KM (po kom) · {line.toFixed(2)} KM
+                    {unit.toFixed(2)} KM (po kom) - {line.toFixed(2)} KM
                   </div>
 
                   {Array.isArray(i.addons) && i.addons.length > 0 ? (
                     <div className="cartMeta" style={{ marginTop: 6 }}>
-                      Prilozi:{" "}
+                      Add-ons:{" "}
                       {i.addons
                         .map(
                           (a) =>
@@ -151,7 +182,7 @@ export default function Cart({
 
                   {i.note ? (
                     <div className="cartMeta" style={{ marginTop: 6 }}>
-                      Napomena: {i.note}
+                      Note: {i.note}
                     </div>
                   ) : null}
 
@@ -160,7 +191,7 @@ export default function Cart({
                     onClick={() => remove(i._id)}
                     style={{ width: "fit-content", marginTop: 8 }}
                   >
-                    Ukloni
+                    Remove
                   </button>
                 </div>
 
@@ -178,28 +209,28 @@ export default function Cart({
           })}
 
           <div className="total">
-            <div>Ukupno</div>
+            <div>Total</div>
             <div>{total.toFixed(2)} KM</div>
           </div>
 
-          <div className="sectionTitle">Podaci za narudžbu</div>
+          <div className="sectionTitle">Order details</div>
 
           <div className="formGrid2">
             <input
               className="input"
-              placeholder="Ime i prezime"
+              placeholder="Full name"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
             <input
               className="input"
-              placeholder="Telefon"
+              placeholder="Phone"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
             />
           </div>
 
-          <div className="sectionTitle">Način preuzimanja</div>
+          <div className="sectionTitle">Delivery method</div>
           <div className="radioRow">
             <label>
               <input
@@ -207,15 +238,18 @@ export default function Cart({
                 checked={type === "DELIVERY"}
                 onChange={() => setType("DELIVERY")}
               />{" "}
-              Dostava
+              Delivery
             </label>
             <label>
               <input
                 type="radio"
                 checked={type === "PICKUP"}
-                onChange={() => setType("PICKUP")}
+                onChange={() => {
+                  setType("PICKUP");
+                  setPaymentMethod("COD");
+                }}
               />{" "}
-              Preuzimanje
+              Pickup
             </label>
           </div>
 
@@ -223,43 +257,53 @@ export default function Cart({
             <div className="stack">
               <input
                 className="input"
-                placeholder="Adresa dostave"
+                placeholder="Delivery address"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
               />
             </div>
           )}
 
-          <div className="sectionTitle">Plaćanje</div>
-          <div className="radioRow">
-            <label>
-              <input
-                type="radio"
-                checked={paymentMethod === "COD"}
-                onChange={() => setPaymentMethod("COD")}
-              />{" "}
-              Pouzećem (kad dostavljač dođe)
-            </label>
-            <label>
-              <input
-                type="radio"
-                checked={paymentMethod === "CARD"}
-                onChange={() => setPaymentMethod("CARD")}
-              />{" "}
-              Karticom (online)
-            </label>
-          </div>
+          <div className="sectionTitle">Payment</div>
+          {type === "PICKUP" ? (
+            <div className="cartNotice">
+              Payment will be made at the restaurant.
+            </div>
+          ) : (
+            <div className="radioRow">
+              <label>
+                <input
+                  type="radio"
+                  checked={paymentMethod === "COD"}
+                  onChange={() => setPaymentMethod("COD")}
+                />{" "}
+                Cash on delivery (when the courier arrives)
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  checked={paymentMethod === "CARD"}
+                  onChange={() => setPaymentMethod("CARD")}
+                />{" "}
+                Card (online)
+              </label>
+            </div>
+          )}
 
           <div className="actions">
-            <button className="btn" onClick={onClose} disabled={submitting}>
-              Zatvori
+            <button
+              className="btn"
+              onClick={onRequestClose || onClose}
+              disabled={submitting}
+            >
+              Close
             </button>
             <button
-              className="btn btn--primary"
+              className="btn btn--primary cartSubmit"
               disabled={!canSubmit || submitting}
               onClick={submit}
             >
-              {submitting ? "Slanje..." : "Pošalji narudžbu"}
+              {submitting ? "Submitting..." : "Place order"}
             </button>
           </div>
         </>

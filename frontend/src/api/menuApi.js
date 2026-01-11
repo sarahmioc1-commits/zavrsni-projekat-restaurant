@@ -1,8 +1,15 @@
-import { request } from "./http";
-
 export const menuApi = {
-  list: (params = {}) => {
-    const qs = new URLSearchParams(params).toString();
-    return request(`/menu${qs ? `?${qs}` : ""}`);
+  async list() {
+    const res = await fetch("http://localhost:5001/api/menu", {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!res.ok) {
+      throw new Error("Greška pri učitavanju menija");
+    }
+
+    return res.json();
   },
 };

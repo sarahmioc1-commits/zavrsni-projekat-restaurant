@@ -1,0 +1,92 @@
+.atc{
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(32,32,32,0.98), rgba(20,20,20,0.98));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+}
+
+.atc-row{
+  display: grid;
+  gap: 8px;
+}
+
+.atc-label{
+  color: rgba(255,255,255,0.9);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.atc-input{
+  width: 100%;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.1);
+  text-align: left;
+  padding-left: 14px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.atc-block{
+  display: grid;
+  gap: 10px;
+}
+
+.atc-title{
+  font-weight: 800;
+  color: rgba(255,255,255,0.92);
+  font-size: 14px;
+}
+
+.atc-addons{
+  display: grid;
+  gap: 10px;
+}
+
+.atc-addon{
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+}
+
+.atc-addon__name{
+  color: rgba(255,255,255,0.92);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.atc-price{
+  color: #ffb000;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.atc-check{
+  width: 16px;
+  height: 16px;
+  accent-color: #ffb000;
+}
+
+.atc-textarea{
+  min-height: 100px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.atc-actions{
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}

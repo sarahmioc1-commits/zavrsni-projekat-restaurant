@@ -1,41 +1,223 @@
 .overlay{
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,0.6);
+  background: rgba(6,6,7,0.92);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  z-index:100;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ✅ NEMA više .modal (kartice) */
+/* umjesto toga samo wrapper koji drži children + close dugme */
+.modal__contentWrap{
+  position: relative;
+  width: min(720px, 100%);
+  max-width: min(720px, 100%);
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+/* close dugme kao na slici */
+.modal__close{
+  position:absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius:999px;
+  background:rgba(20,20,20,0.95);
+  border:1px solid rgba(255,255,255,0.12);
+  color:#fff;
+  cursor:pointer;
   display:grid;
   place-items:center;
-  padding:24px;
-  z-index:50;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  z-index: 2;
 }
 
-.modal{
-  width:min(720px,100%);
-  background:#0f0f0f;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:18px;
-
-  /* ✅ KLJUČNO: modal ne smije biti viši od ekrana */
-  max-height: calc(100vh - 48px);
-  display:flex;
-  flex-direction:column;
+.modal__close:hover{
+  background:rgba(35,35,35,0.95);
 }
 
-.modal__header{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:12px;
-  flex: 0 0 auto;
+.modal__contentWrap:has(.confirmDialog) .modal__close{
+  display: none;
+}
+.myres-card{
+  background: linear-gradient(180deg, rgba(34,34,34,0.98), rgba(24,24,24,0.98));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 22px;
+  padding: 26px;
+  color: #f7f7f7;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.65);
 }
 
-.modal__title{ font-size:20px; font-weight:900; }
-.modal__subtitle{ color:var(--muted); font-size:14px; margin-top:4px; }
-
-/* ✅ KLJUČNO: sadržaj se skrola */
-.modal__body{
-  overflow-y:auto;
-  padding-right: 6px; /* da scrollbar ne reže tekst */
-  flex: 1 1 auto;
+.myres-header{
+  margin-bottom: 18px;
 }
+
+.myres-title{
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.myres-subtitle{
+  margin: 6px 0 0;
+  color: #a7abb0;
+  font-size: 13px;
+}
+
+.myres-muted{
+  color: #a7abb0;
+  font-size: 14px;
+  margin: 0;
+}
+
+.myres-list{
+  display: grid;
+  gap: 14px;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.myres-item{
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 16px;
+  background: rgba(26,26,26,0.9);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+}
+
+.myres-top{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.myres-icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #3b2a12;
+  border: 1px solid rgba(255,179,0,0.22);
+  display: grid;
+  place-items: center;
+  color: #ffb300;
+  flex-shrink: 0;
+}
+
+.myres-icon svg{
+  width: 22px;
+  height: 22px;
+}
+
+.myres-info{
+  flex: 1;
+  display: grid;
+  gap: 6px;
+}
+
+.myres-date{
+  font-weight: 700;
+  font-size: 16px;
+  color: #f2f2f2;
+}
+
+.myres-meta-row{
+  display: flex;
+  gap: 16px;
+  color: #a7abb0;
+  font-size: 13px;
+  align-items: center;
+}
+
+.myres-meta-item{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.myres-meta-item svg{
+  width: 16px;
+  height: 16px;
+  color: #a7abb0;
+}
+
+.myres-note{
+  margin-top: 8px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+}
+
+.myres-status{
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.myres-status-icon{
+  display: grid;
+  place-items: center;
+}
+
+.myres-status-icon svg{
+  width: 16px;
+  height: 16px;
+}
+
+
+.myres-status--pending{
+  color: #ffb300;
+  border-color: rgba(255,179,0,0.35);
+  background: rgba(255,179,0,0.12);
+}
+
+.myres-status--confirmed{
+  color: #66bb6a;
+  border-color: rgba(102,187,106,0.35);
+  background: rgba(102,187,106,0.12);
+}
+
+.myres-status--rejected{
+  color: #ef5350;
+  border-color: rgba(239,83,80,0.35);
+  background: rgba(239,83,80,0.12);
+}
+
+.myres-status--cancelled{
+  color: #b0bec5;
+  border-color: rgba(176,190,197,0.35);
+  background: rgba(176,190,197,0.12);
+}
+
+@media (max-width: 560px){
+  .myres-card{
+    padding: 20px;
+  }
+
+  .myres-top{
+    align-items: flex-start;
+  }
+
+  .myres-status{
+    padding: 6px 10px;
+  }
+}
+

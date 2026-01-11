@@ -1,8 +1,14 @@
 import "./Modal.css";
 
-export default function Modal({ title, subtitle, onClose, children }) {
+export default function Modal({
+  open = true,
+  onClose,
+  closeOnBackdrop = true,
+  children,
+}) {
+  if (!open) return null;
+
   const safeClose = () => {
-    // ✅ ne puca ako onClose nije proslijeđen
     onClose?.();
   };
 
@@ -10,22 +16,16 @@ export default function Modal({ title, subtitle, onClose, children }) {
     <div
       className="overlay"
       onMouseDown={(e) => {
+        if (!closeOnBackdrop) return;
         if (e.target === e.currentTarget) safeClose();
       }}
     >
-      <div className="modal">
-        <div className="modal__header">
-          <div>
-            <div className="modal__title">{title}</div>
-            {subtitle ? <div className="modal__subtitle">{subtitle}</div> : null}
-          </div>
+      <div className="modal__contentWrap">
+        <button className="modal__close" onClick={safeClose} type="button" aria-label="Close">
+          ✕
+        </button>
 
-          <button className="btn" onClick={safeClose} type="button">
-            ✕
-          </button>
-        </div>
-
-        <div className="modal__body">{children}</div>
+        {children}
       </div>
     </div>
   );

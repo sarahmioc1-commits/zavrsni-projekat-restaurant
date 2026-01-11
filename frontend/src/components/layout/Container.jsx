@@ -1,7 +1,5 @@
+import "./Container.css";
+
 export default function Container({ children }) {
-  return (
-    <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-      {children}
-    </div>
-  );
+  return <div className="container">{children}</div>;
 }

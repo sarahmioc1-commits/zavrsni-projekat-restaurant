@@ -7,10 +7,11 @@ import {
   useStripe,
 } from "@stripe/react-stripe-js";
 import { paymentsApi } from "../../../api/paymentsApi.js";
+import "./StripeCheckoutModal.css";
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
-function Inner({ orderId, onClose, pushToast }) {
+function Inner({ orderId, onClose, onCancel, pushToast, onPaid }) {
   const stripe = useStripe();
   const elements = useElements();
 
@@ -29,11 +30,11 @@ function Inner({ orderId, onClose, pushToast }) {
       });
 
       if (error) {
-        throw new Error(error.message || "Plaćanje nije uspjelo.");
+        throw new Error(error.message || "Placanje nije uspjelo.");
       }
 
       if (paymentIntent?.status !== "succeeded") {
-        throw new Error("Plaćanje nije završeno.");
+        throw new Error("Placanje nije uspjelo. Narudzba nije naplacena.");
       }
 
       await paymentsApi.confirm({
@@ -41,41 +42,34 @@ function Inner({ orderId, onClose, pushToast }) {
         paymentIntentId: paymentIntent.id,
       });
 
-      pushToast?.("success", "Plaćanje uspješno. Narudžba je potvrđena.");
+      pushToast?.("success", "Narudzba je uspjesno placena.");
+      onPaid?.();
       onClose?.();
     } catch (e) {
-      pushToast?.("error", e?.message || "Greška pri plaćanju.");
+      pushToast?.("error", e?.message || "Placanje nije uspjelo. Narudzba nije naplacena.");
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div>
-      <div style={{ marginBottom: 12, color: "var(--muted)", fontSize: 13 }}>
-        Unesi podatke kartice i potvrdi plaćanje.
-      </div>
+    <div className="payCard">
+      <div className="payIntro">Enter your card details and confirm payment.</div>
 
-      <div
-        style={{
-          border: "1px solid rgba(255,255,255,0.08)",
-          borderRadius: 12,
-          padding: 12,
-        }}
-      >
+      <div className="payElement">
         <PaymentElement />
       </div>
 
-      <div className="actions" style={{ marginTop: 14 }}>
-        <button className="btn" onClick={onClose} disabled={submitting}>
-          Zatvori
+      <div className="payActions">
+        <button className="btn" onClick={onCancel} disabled={submitting}>
+          Close
         </button>
         <button
-          className="btn btn--primary"
+          className="btn btn--primary payBtn"
           onClick={pay}
           disabled={!stripe || !elements || submitting}
         >
-          {submitting ? "Plaćam..." : "Plati"}
+          {submitting ? "Paying..." : "Pay"}
         </button>
       </div>
     </div>
@@ -86,6 +80,8 @@ export default function StripeCheckoutModal({
   orderId,
   open,
   onClose,
+  onCancel,
+  onPaid,
   pushToast,
 }) {
   const [clientSecret, setClientSecret] = useState("");
@@ -114,7 +110,7 @@ export default function StripeCheckoutModal({
 
         setClientSecret(data.clientSecret);
       } catch (e) {
-        pushToast?.("error", e?.message || "Greška pri kreiranju naplate.");
+        pushToast?.("error", e?.message || "Greska pri kreiranju naplate.");
         onClose?.();
       } finally {
         if (alive) setLoading(false);
@@ -129,16 +125,18 @@ export default function StripeCheckoutModal({
   if (!open) return null;
 
   if (loading || !clientSecret) {
-    return (
-      <div style={{ color: "var(--muted)", fontSize: 14 }}>
-        Kreiram naplatu...
-      </div>
-    );
+    return <div className="payLoading">Kreiram naplatu...</div>;
   }
 
   return (
     <Elements stripe={stripePromise} options={options}>
-      <Inner orderId={orderId} onClose={onClose} pushToast={pushToast} />
+      <Inner
+        orderId={orderId}
+        onClose={onClose}
+        onCancel={onCancel}
+        onPaid={onPaid}
+        pushToast={pushToast}
+      />
     </Elements>
   );
 }

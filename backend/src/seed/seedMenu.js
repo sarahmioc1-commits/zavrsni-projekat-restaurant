@@ -6,14 +6,13 @@ dotenv.config();
 await connectDB();
 
 const menuItems = [
-  // ---------------- PIZZA (12) ----------------
   {
     name: "Margherita",
     description: "Paradajz sos, mozzarella, bosiljak",
     category: "PIZZA",
     price: 12,
     tags: ["popularno", "vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/pizza/margherita.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 2 },
@@ -28,7 +27,7 @@ const menuItems = [
     category: "PIZZA",
     price: 14,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/pizza/capricciosa.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 2 },
@@ -43,7 +42,7 @@ const menuItems = [
     category: "PIZZA",
     price: 15,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pizza/quattro-formaggi.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 2 },
@@ -57,7 +56,7 @@ const menuItems = [
     category: "PIZZA",
     price: 15,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/pizza/pepperoni.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 2 },
@@ -71,7 +70,7 @@ const menuItems = [
     category: "PIZZA",
     price: 14,
     tags: ["vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/pizza/vegetariana.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 2 },
@@ -85,7 +84,7 @@ const menuItems = [
     category: "PIZZA",
     price: 15,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pizza/tuna.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 2 },
@@ -99,7 +98,7 @@ const menuItems = [
     category: "PIZZA",
     price: 16,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pizza/bbq-chicken.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 2 },
@@ -114,7 +113,7 @@ const menuItems = [
     category: "PIZZA",
     price: 16,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pizza/prosciutto.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 2 },
@@ -128,7 +127,7 @@ const menuItems = [
     category: "PIZZA",
     price: 16,
     tags: ["ljuto"],
-    imageUrl: "",
+    imageUrl: "/menu/pizza/diavola.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 2 },
@@ -142,7 +141,7 @@ const menuItems = [
     category: "PIZZA",
     price: 13.5,
     tags: ["vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/pizza/funghi.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 2 },
@@ -156,7 +155,7 @@ const menuItems = [
     category: "PIZZA",
     price: 15,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pizza/hawaiian.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 2 },
@@ -170,7 +169,7 @@ const menuItems = [
     category: "PIZZA",
     price: 16,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pizza/quattro-stagioni.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 2 },
@@ -178,15 +177,13 @@ const menuItems = [
       { name: "Gljive", price: 1.5 },
     ],
   },
-
-  // ---------------- ROŠTILJ (10) ----------------
   {
     name: "Ćevapi 10 kom",
     description: "Somun, luk",
     category: "ROŠTILJ",
     price: 14.5,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/rostilj/cevapi-10-kom.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Kajmak", price: 2 },
@@ -201,7 +198,7 @@ const menuItems = [
     category: "ROŠTILJ",
     price: 19.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/rostilj/cevapi-15-kom.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Kajmak", price: 2 },
@@ -216,7 +213,7 @@ const menuItems = [
     category: "ROŠTILJ",
     price: 12.5,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/rostilj/pljeskavica.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Sir", price: 1.5 },
@@ -231,7 +228,7 @@ const menuItems = [
     category: "ROŠTILJ",
     price: 14.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/rostilj/punjena-pljeskavica.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Kajmak", price: 2 },
@@ -246,7 +243,7 @@ const menuItems = [
     category: "ROŠTILJ",
     price: 13.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/rostilj/pileci-file.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Pomfrit", price: 4.5 },
@@ -260,7 +257,7 @@ const menuItems = [
     category: "ROŠTILJ",
     price: 13,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/rostilj/kobasice.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Pomfrit", price: 4.5 },
@@ -274,7 +271,7 @@ const menuItems = [
     category: "ROŠTILJ",
     price: 14.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/rostilj/raznjici.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Pomfrit", price: 4.5 },
@@ -288,7 +285,7 @@ const menuItems = [
     category: "ROŠTILJ",
     price: 13.5,
     tags: ["ljuto"],
-    imageUrl: "",
+    imageUrl: "/menu/rostilj/sudzukice.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Pomfrit", price: 4.5 },
@@ -302,7 +299,7 @@ const menuItems = [
     category: "ROŠTILJ",
     price: 18,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/rostilj/teleci-kotleti.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Pomfrit", price: 4.5 },
@@ -316,7 +313,7 @@ const menuItems = [
     category: "ROŠTILJ",
     price: 28,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/rostilj/mix-rostilj-2-osobe.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Pomfrit", price: 4.5 },
@@ -325,15 +322,13 @@ const menuItems = [
       { name: "Ajvar", price: 1.5 },
     ],
   },
-
-  // ---------------- PASTA (8) ----------------
   {
     name: "Pileća pasta",
     description: "Piletina, pavlaka, parmezan",
     category: "PASTA",
     price: 13,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/pasta/pileca-pasta.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Parmezan", price: 1.5 },
@@ -347,7 +342,7 @@ const menuItems = [
     category: "PASTA",
     price: 14,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pasta/carbonara.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Parmezan", price: 1.5 },
@@ -360,7 +355,7 @@ const menuItems = [
     category: "PASTA",
     price: 13.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pasta/bolognese.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Parmezan", price: 1.5 },
@@ -373,7 +368,7 @@ const menuItems = [
     category: "PASTA",
     price: 13,
     tags: ["vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/pasta/pesto-genovese.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Parmezan", price: 1.5 },
@@ -386,7 +381,7 @@ const menuItems = [
     category: "PASTA",
     price: 18,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pasta/seafood-pasta.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Parmezan", price: 1.5 },
@@ -399,7 +394,7 @@ const menuItems = [
     category: "PASTA",
     price: 12.5,
     tags: ["ljuto", "vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/pasta/arrabbiata.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Parmezan", price: 1.5 },
@@ -413,7 +408,7 @@ const menuItems = [
     category: "PASTA",
     price: 13.5,
     tags: ["vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/pasta/alfredo.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Parmezan", price: 1.5 },
@@ -426,22 +421,20 @@ const menuItems = [
     category: "PASTA",
     price: 15.5,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/pasta/lasagne.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Parmezan", price: 1.5 },
       { name: "Hljeb / somun", price: 1 },
     ],
   },
-
-  // ---------------- SALATA (8) ----------------
   {
     name: "Cezar salata",
     description: "Piletina, iceberg, dresing, krutoni",
     category: "SALATA",
     price: 11,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/salata/cezar-salata.jpg",
   },
   {
     name: "Grčka salata",
@@ -449,7 +442,7 @@ const menuItems = [
     category: "SALATA",
     price: 9.5,
     tags: ["vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/salata/grcka-salata.jpg",
   },
   {
     name: "Tuna salata",
@@ -457,7 +450,7 @@ const menuItems = [
     category: "SALATA",
     price: 10.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/salata/tuna-salata.jpg",
   },
   {
     name: "Šopska salata",
@@ -465,7 +458,7 @@ const menuItems = [
     category: "SALATA",
     price: 8.5,
     tags: ["vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/salata/sopska-salata.jpg",
   },
   {
     name: "Caprese salata",
@@ -473,7 +466,7 @@ const menuItems = [
     category: "SALATA",
     price: 10,
     tags: ["vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/salata/caprese-salata.jpg",
   },
   {
     name: "Avokado salata",
@@ -481,7 +474,7 @@ const menuItems = [
     category: "SALATA",
     price: 12,
     tags: ["vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/salata/avokado-salata.jpg",
   },
   {
     name: "Piletina & quinoa",
@@ -489,7 +482,7 @@ const menuItems = [
     category: "SALATA",
     price: 13.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/salata/piletina-quinoa.jpg",
   },
   {
     name: "Fitness salata",
@@ -497,17 +490,15 @@ const menuItems = [
     category: "SALATA",
     price: 12.5,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/salata/fitness-salata.jpg",
   },
-
-  // ---------------- DESERT (8) ----------------
   {
     name: "Tiramisu",
     description: "Krema, piškote, kakao",
     category: "DESERT",
     price: 7,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/desert/tiramisu.jpg",
   },
   {
     name: "Cheesecake",
@@ -515,7 +506,7 @@ const menuItems = [
     category: "DESERT",
     price: 7.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/desert/cheesecake.jpg",
   },
   {
     name: "Palačinke Nutella",
@@ -523,7 +514,7 @@ const menuItems = [
     category: "DESERT",
     price: 6.5,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/desert/palacinke-nutella.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Plazma", price: 1 },
@@ -538,7 +529,7 @@ const menuItems = [
     category: "DESERT",
     price: 5.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/desert/baklava.jpg",
   },
   {
     name: "Lava cake",
@@ -546,7 +537,7 @@ const menuItems = [
     category: "DESERT",
     price: 7.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/desert/lava-cake.jpg",
   },
   {
     name: "Pita od jabuka",
@@ -554,7 +545,7 @@ const menuItems = [
     category: "DESERT",
     price: 5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/desert/pita-od-jabuka.jpg",
   },
   {
     name: "Sladoled (2 kugle)",
@@ -562,7 +553,7 @@ const menuItems = [
     category: "DESERT",
     price: 4.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/desert/sladoled-2-kugle.jpg",
   },
   {
     name: "Voćna salata",
@@ -570,17 +561,15 @@ const menuItems = [
     category: "DESERT",
     price: 5.5,
     tags: ["vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/desert/vocna-salata.jpg",
   },
-
-  // ---------------- PIĆE (12) ----------------
   {
     name: "Coca-Cola 0.33",
     description: "Gazirano piće",
     category: "PIĆE",
     price: 3,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pice/coca-cola-0-33.jpg",
   },
   {
     name: "Coca-Cola Zero 0.33",
@@ -588,7 +577,7 @@ const menuItems = [
     category: "PIĆE",
     price: 3,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pice/coca-cola-zero-0-33.jpg",
   },
   {
     name: "Fanta 0.33",
@@ -596,7 +585,7 @@ const menuItems = [
     category: "PIĆE",
     price: 3,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pice/fanta-0-33.jpg",
   },
   {
     name: "Sprite 0.33",
@@ -604,7 +593,7 @@ const menuItems = [
     category: "PIĆE",
     price: 3,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pice/sprite-0-33.jpg",
   },
   {
     name: "Negazirana voda 0.5",
@@ -612,7 +601,7 @@ const menuItems = [
     category: "PIĆE",
     price: 2.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pice/negazirana-voda-0-5.jpg",
   },
   {
     name: "Gazirana voda 0.5",
@@ -620,7 +609,7 @@ const menuItems = [
     category: "PIĆE",
     price: 2.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pice/gazirana-voda-0-5.jpg",
   },
   {
     name: "Cappuccino",
@@ -628,7 +617,7 @@ const menuItems = [
     category: "PIĆE",
     price: 3.5,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/pice/cappuccino.jpg",
   },
   {
     name: "Espresso",
@@ -636,7 +625,7 @@ const menuItems = [
     category: "PIĆE",
     price: 2.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pice/espresso.jpg",
   },
   {
     name: "Nescafe",
@@ -644,7 +633,7 @@ const menuItems = [
     category: "PIĆE",
     price: 3,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pice/nescafe.jpg",
   },
   {
     name: "Čaj (limun/menta)",
@@ -652,7 +641,7 @@ const menuItems = [
     category: "PIĆE",
     price: 2.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pice/caj-limun-menta.jpg",
   },
   {
     name: "Limunada",
@@ -660,7 +649,7 @@ const menuItems = [
     category: "PIĆE",
     price: 4.5,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/pice/limunada.jpg",
   },
   {
     name: "Cijeđeni sok (narandža)",
@@ -668,17 +657,15 @@ const menuItems = [
     category: "PIĆE",
     price: 5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/pice/cije-eni-sok-narandza.jpg",
   },
-
-  // ---------------- OSTALO (14) ----------------
   {
     name: "Burger Classic",
     description: "Juneća pljeskavica, sir, salata, sos",
     category: "OSTALO",
     price: 12.5,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/burger-classic.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 1.5 },
@@ -694,7 +681,7 @@ const menuItems = [
     category: "OSTALO",
     price: 11.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/burger-chicken.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 1.5 },
@@ -709,7 +696,7 @@ const menuItems = [
     category: "OSTALO",
     price: 13.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/burger-bbq.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 1.5 },
@@ -724,7 +711,7 @@ const menuItems = [
     category: "OSTALO",
     price: 9.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/tortilla-chicken.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 1.5 },
@@ -737,7 +724,7 @@ const menuItems = [
     category: "OSTALO",
     price: 10.5,
     tags: ["popularno"],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/club-sendvic.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 1.5 },
@@ -751,7 +738,7 @@ const menuItems = [
     category: "OSTALO",
     price: 9.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/sendvic-tuna.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Ekstra sir", price: 1.5 },
@@ -764,7 +751,7 @@ const menuItems = [
     category: "OSTALO",
     price: 6,
     tags: ["vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/krem-supa-od-gljiva.jpg",
   },
   {
     name: "Paradajz supa",
@@ -772,7 +759,7 @@ const menuItems = [
     category: "OSTALO",
     price: 5.5,
     tags: ["vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/paradajz-supa.jpg",
   },
   {
     name: "Pohovani sir",
@@ -780,7 +767,7 @@ const menuItems = [
     category: "OSTALO",
     price: 9.5,
     tags: ["vegetarijansko"],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/pohovani-sir.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Pomfrit", price: 4.5 },
@@ -793,7 +780,7 @@ const menuItems = [
     category: "OSTALO",
     price: 11,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/pohovana-piletina.jpg",
     addonsEnabled: true,
     addons: [
       { name: "Pomfrit", price: 4.5 },
@@ -807,7 +794,7 @@ const menuItems = [
     category: "OSTALO",
     price: 4.5,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/pomfrit.jpg",
   },
   {
     name: "Kajmak",
@@ -815,7 +802,7 @@ const menuItems = [
     category: "OSTALO",
     price: 2,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/kajmak.jpg",
   },
   {
     name: "Ketchup / Majoneza",
@@ -823,7 +810,7 @@ const menuItems = [
     category: "OSTALO",
     price: 1,
     tags: [],
-    imageUrl: "",
+    imageUrl: "/menu/ostalo/ketchup-majoneza.jpg",
   },
   {
     name: "Hljeb / somun",
@@ -831,8 +818,8 @@ const menuItems = [
     category: "OSTALO",
     price: 1,
     tags: [],
-    imageUrl: "",
-  },
+    imageUrl: "/menu/ostalo/hljeb-somun.jpg",
+  }
 ];
 
 try {

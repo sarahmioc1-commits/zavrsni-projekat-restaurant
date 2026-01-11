@@ -1,0 +1,285 @@
+.reservationPage{
+  min-height: 100vh;
+  padding: 110px 18px 120px;
+}
+
+.rf-wrap{
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.rf-header{
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.rf-title{
+  margin: 0 0 8px;
+  font-size: 42px;
+  color: #fff;
+  font-family: var(--font-heading);
+  letter-spacing: 0.5px;
+}
+
+.rf-title span{
+  color: var(--accent);
+}
+
+.rf-subtitle{
+  margin: 0;
+  color: rgba(255,255,255,0.7);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.rf-grid{
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+}
+
+.rf-card{
+  background: rgba(16,16,16,0.9);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: 0 18px 55px rgba(0,0,0,0.45);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.rf-card--side{
+  padding: 32px;
+  width: 100%;
+}
+
+.rf-card:hover{
+  transform: translateY(-3px);
+  border-color: rgba(255,159,26,0.45);
+  box-shadow: 0 22px 60px rgba(0,0,0,0.55);
+}
+
+.rf-card__title{
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.rf-form{
+  display: grid;
+  gap: 16px;
+}
+
+.rf-field{
+  display: grid;
+  gap: 8px;
+}
+
+.rf-label{
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  font-weight: 700;
+}
+
+.rf-row{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rf-inputWrap{
+  position: relative;
+}
+
+.rf-inputWrap--textarea{
+  align-items: flex-start;
+}
+
+.rf-input{
+  padding-left: 38px;
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.16);
+}
+
+select.rf-input,
+select.rf-input option{
+  background-color: #141414;
+  color: #fff;
+}
+
+select.rf-input option:checked{
+  background-color: #2a2a2a;
+}
+
+.rf-textarea{
+  min-height: 110px;
+  resize: vertical;
+}
+
+.rf-icon{
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: rgba(255,255,255,0.55);
+  pointer-events: none;
+}
+
+.rf-icon--top{
+  top: 14px;
+  transform: none;
+}
+
+.rf-submit{
+  width: 100%;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 16px;
+}
+
+.rf-note{
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.55);
+}
+
+.rf-cancel{
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 12px;
+  justify-self: center;
+}
+
+.rf-message{
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+.rf-message--error{
+  color: #ff9090;
+}
+
+.rf-message--success{
+  color: #8fe1b6;
+}
+
+.rf-side{
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.rf-side__title{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.rf-side__icon{
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.rf-hours{
+  display: grid;
+  gap: 12px;
+  color: rgba(255,255,255,0.75);
+}
+
+.rf-hours__row{
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 700;
+  align-items: center;
+}
+
+.rf-hours__row span:last-child{
+  color: #fff;
+}
+
+.rf-contact{
+  display: grid;
+  gap: 16px;
+}
+
+.rf-contact__item{
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.rf-contact__main{
+  margin: 0 0 4px;
+  color: #fff;
+  font-weight: 800;
+}
+
+.rf-contact__sub{
+  margin: 0;
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+}
+
+.rf-card--notice{
+  background: linear-gradient(140deg, rgba(255,159,26,0.12), rgba(255,106,0,0.08));
+  border-color: rgba(255,159,26,0.25);
+  padding: 32px;
+  text-align: left;
+  width: 100%;
+}
+
+.rf-notice__title{
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.rf-notice__list{
+  margin: 6px 0 0;
+  padding-left: 0;
+  list-style: none;
+  color: rgba(255,255,255,0.75);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.rf-notice__list li{
+  position: relative;
+  padding-left: 14px;
+  margin-bottom: 6px;
+}
+
+.rf-notice__list li::before{
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: rgba(255,255,255,0.7);
+}
+
+@media (max-width: 980px){
+  .rf-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .rf-row{
+    grid-template-columns: 1fr;
+  }
+}
+

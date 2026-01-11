@@ -1,0 +1,36 @@
+.confirmDialog{
+  display: grid;
+  gap: 18px;
+  max-width: 680px;
+  width: min(680px, 100%);
+  margin-inline: auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+}
+
+.confirmDialog__text{
+  margin: 0;
+  color: rgba(255,255,255,0.75);
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.confirmDialog__actions{
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.confirmDialog__btn.btn--primary{
+  background: linear-gradient(135deg, rgba(247,201,72,0.95) 0%, rgba(255,122,89,0.85) 100%);
+  color: #0b0b0c;
+}
+
+.confirmDialog__btn.btn--primary:hover{
+  filter: brightness(1.03);
+}

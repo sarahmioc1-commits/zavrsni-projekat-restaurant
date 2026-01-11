@@ -1,0 +1,36 @@
+.payCard{
+  display: grid;
+  gap: 14px;
+}
+
+.payIntro{
+  color: rgba(255,255,255,0.7);
+  font-size: 14px;
+}
+
+.payElement{
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(255,255,255,0.04);
+}
+
+.payActions{
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.payBtn.btn--primary{
+  background: linear-gradient(135deg, rgba(247,201,72,0.95) 0%, rgba(255,122,89,0.85) 100%);
+  color: #0b0b0c;
+}
+
+.payBtn.btn--primary:hover{
+  filter: brightness(1.03);
+}
+
+.payLoading{
+  color: var(--muted);
+  font-size: 14px;
+}

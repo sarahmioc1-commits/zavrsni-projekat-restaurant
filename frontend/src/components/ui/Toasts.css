@@ -7,11 +7,21 @@
   z-index:60;
 }
 .toast{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:10px 12px;
-  min-width:260px;
+  background: rgba(14,14,14,0.95);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-left: 3px solid rgba(255,255,255,0.16);
+  border-radius: 14px;
+  padding: 12px 14px;
+  min-width: 260px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.45);
 }
 .toast__title{ font-weight:800; margin-bottom:4px; }
 .toast__text{ color:var(--muted); font-size:14px; }
+
+.toast--success{
+  border-left-color: rgba(255,159,26,0.75);
+}
+
+.toast--error{
+  border-left-color: rgba(255,107,107,0.85);
+}

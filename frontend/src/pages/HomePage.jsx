@@ -1,156 +1,366 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Container from "../components/layout/Container.jsx";
-import { reviewsApi } from "../api/reviewsApi";
+import { ArrowRight, Clock, MapPin, Phone, Mail, Star, Utensils } from "lucide-react";
+import { menuApi } from "../api/menuApi.js";
 import "./HomePage.css";
 
-export default function HomePage({ onGoMenu, onOpenReservation }) {
-  const [reviews, setReviews] = useState([]);
-  const [rating, setRating] = useState(5);
-  const [comment, setComment] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+export default function HomePage({
+  onGoMenu,
+  onOpenReservation,
+  aboutRef,
+  contactRef,
+  onAddToCart,
+}) {
+  const HERO_IMAGE =
+    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=80";
 
-  const loadReviews = async () => {
-    try {
-      const data = await reviewsApi.list();
-      setReviews(Array.isArray(data) ? data : []);
-    } catch {
-      setReviews([]);
-    }
-  };
+  const [menuItems, setMenuItems] = useState([]);
 
   useEffect(() => {
-    loadReviews();
+    let active = true;
+    (async () => {
+      try {
+        const data = await menuApi.list();
+        if (active) setMenuItems(Array.isArray(data) ? data : []);
+      } catch {
+        if (active) setMenuItems([]);
+      }
+    })();
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const submitReview = async (e) => {
-    e.preventDefault();
-    setSubmitting(true);
-    try {
-      await reviewsApi.create({
-        rating,
-        comment: comment.trim(),
-      });
-      setComment("");
-      setRating(5);
-      loadReviews();
-    } finally {
-      setSubmitting(false);
-    }
+  const resolvePublicUrl = (url) => {
+    if (!url) return "";
+    if (url.startsWith("http://") || url.startsWith("https://")) return url;
+
+    const base = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
+    if (url.startsWith("/")) return `${base}${url}`;
+    return `${base}/${url}`;
   };
+
+  // 🔥 OVDJE SU IZMJENE
+  const fallbackDishes = [
+    {
+      id: 1,
+      name: "Capricciosa",
+      category: "Pizza",
+      price: "14 KM",
+      image:
+        "https://images.unsplash.com/photo-1672856398893-2fb52d807874?auto=format&fit=crop&w=1200&q=80",
+      rating: 4.8,
+    },
+    {
+      id: 2,
+      name: "Bolognese",
+      category: "Pasta",
+      price: "13.5 KM",
+      image:
+        "https://images.unsplash.com/photo-1676300184847-4ee4030409c0?auto=format&fit=crop&w=1200&q=80",
+      rating: 4.9,
+    },
+    {
+      id: 3,
+      name: "Cezar salata",
+      category: "Salata",
+      price: "11 KM",
+      image:
+        "https://images.unsplash.com/photo-1604909052743-94e838986d24?auto=format&fit=crop&w=1200&q=80",
+      rating: 4.7,
+    },
+  ];
+
+  const featuredDishes = useMemo(() => {
+    if (!menuItems.length) return fallbackDishes;
+
+    const picked = menuItems.slice(0, 3);
+    return picked.map((item, index) => ({
+      id: item._id || item.id || index + 1,
+      name: item.name || "Dish",
+      category: item.category || "Dish",
+      price: `${Number(item.price || 0).toFixed(2)} KM`,
+      image: resolvePublicUrl(item.imageUrl),
+      rating: Number(item.rating || item.avgRating || item.stars || 4.8),
+      _raw: item,
+    }));
+  }, [menuItems]);
 
   return (
     <>
-      <section className="hero">
-        <div className="hero__overlay" />
-        <Container>
-          <div className="hero__content hero__content--center">
-            <span className="hero__subtitle">Fine dining experience</span>
+      {/* HERO */}
+      <section className="promoHero promoHero--center">
+        <div
+          className="promoHero__bgImage"
+          style={{ backgroundImage: `url(${HERO_IMAGE})` }}
+        />
+        <div className="promoHero__bgOverlay" />
 
-            <h1 className="hero__title">
-              Fresh & <br /> Delicious
+        <Container>
+          <div className="heroCenter">
+            <div className="heroPill">MODERN FOOD EXPERIENCE</div>
+
+            <h1 className="heroTitle">
+              <span className="heroTitle__best">Where Great Food Flows</span>
             </h1>
 
-            <p className="hero__text">
-              Elegantna kuhinja, vrhunski ukusi i nezaboravno iskustvo na jednom
-              mjestu.
+            <p className="heroSubtitle">
+              Order, reserve, and enjoy your favorite meals — all in one place.
             </p>
 
-            <div className="hero__actions">
-              <button className="btn btn--primary" onClick={onGoMenu}>
-                Pogledaj meni
+            <div className="heroBtns">
+              <button
+                type="button"
+                className="heroBtn heroBtn--fill"
+                onClick={onGoMenu}
+              >
+                VIEW MENU
+                <ArrowRight className="heroBtn__icon" />
+              </button>
+
+              <button
+                type="button"
+                className="heroBtn heroBtn--outline"
+                onClick={onOpenReservation}
+              >
+                RESERVE A TABLE
               </button>
             </div>
           </div>
         </Container>
       </section>
 
-      <section className="booking">
+      {/* FEATURES */}
+      <section className="featuresBand">
         <Container>
-          <div className="booking__grid">
-            <div className="booking__card">
-              <span className="booking__label">Rezervacije</span>
-              <h2>Rezervišite svoj sto</h2>
-
-              <p>
-                ForkFlow vam omogućava da jednostavno i brzo rezervišete sto za
-                ručak, večeru ili posebne prilike. Naš tim će potvrditi
-                rezervaciju u najkraćem mogućem roku.
+          <div className="featuresGrid">
+            <div className="featureCard">
+              <div className="featureIcon">
+                <Utensils />
+              </div>
+              <h3 className="featureTitle">Premium Quality</h3>
+              <p className="featureText">
+                Fresh ingredients sourced daily from local farms
               </p>
-
-              <p>
-                Bilo da dolazite u paru, s porodicom ili društvom, potrudićemo se
-                da vam obezbijedimo ugodan ambijent i vrhunsku uslugu.
-              </p>
-
-              <button className="btn btn--primary" onClick={onOpenReservation}>
-                Rezerviši sto
-              </button>
             </div>
 
-            <div className="booking__card">
-              <h2>Dobro došli u ForkFlow</h2>
-              <span className="booking__italic">Umjetnost pripreme hrane</span>
-
-              <p>
-                Naša kuhinja kombinuje pažljivo odabrane sastojke, savremene
-                tehnike pripreme i tradicionalne recepte. Svako jelo se priprema
-                svježe, s posebnom pažnjom na detalje i kvalitet.
+            <div className="featureCard">
+              <div className="featureIcon">
+                <Clock />
+              </div>
+              <h3 className="featureTitle">Fast Service</h3>
+              <p className="featureText">
+                Quick preparation without compromising quality
               </p>
+            </div>
 
-              <p>
-                ForkFlow nije samo restoran – to je mjesto gdje se stvaraju
-                uspomene, dijele trenuci i uživa u hrani koja ostavlja utisak.
+            <div className="featureCard">
+              <div className="featureIcon">
+                <MapPin />
+              </div>
+              <h3 className="featureTitle">Great Location</h3>
+              <p className="featureText">
+                Prime spot in the city center with parking
               </p>
             </div>
           </div>
         </Container>
       </section>
 
-      <section className="reviews">
+      {/* ABOUT */}
+      <section ref={aboutRef} className="aboutBand">
         <Container>
-          <h2>Šta kažu naši gosti</h2>
+          <div className="aboutGrid">
+            <div className="aboutText">
+              <p className="aboutEyebrow">ABOUT</p>
+              <h2 className="aboutTitle">
+                ForkFlow is a modern restaurant that blends flavor, rhythm, and style.
+              </h2>
+              <p className="aboutLead">
+                We cook with local ingredients, serve fast, and care about every detail
+                from the first bite to the last coffee.
+              </p>
+              <p className="aboutBody">
+                Our menu changes seasonally, but our signature stays the same: a warm
+                atmosphere, honest cooking, and an experience to remember.
+              </p>
+            </div>
 
-          {reviews.length === 0 && (
-            <p className="reviews__empty">Još nema recenzija.</p>
-          )}
+            <div className="aboutCards">
+              <div className="aboutCard">
+                <span className="aboutStat">2019</span>
+                <span className="aboutLabel">Opened</span>
+              </div>
+              <div className="aboutCard">
+                <span className="aboutStat">4.9</span>
+                <span className="aboutLabel">Average rating</span>
+              </div>
+              <div className="aboutCard">
+                <span className="aboutStat">50+</span>
+                <span className="aboutLabel">Food and drinks</span>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
 
-          <div className="reviews__grid">
-            {reviews.map((r) => (
-              <div key={r._id} className="review">
-                <strong>{r.user?.name ?? "Gost"}</strong>
-                <div className="review__stars">
-                  {"★".repeat(r.rating)}
-                  {"☆".repeat(5 - r.rating)}
+      {/* SIGNATURE DISHES */}
+      <section className="signatureBand">
+        <Container>
+          <div className="signatureHead">
+            <h2 className="signatureTitle">
+              Our Signature <span>Dishes</span>
+            </h2>
+            <p className="signatureSub">
+              Crafted with passion, served with excellence
+            </p>
+          </div>
+
+          <div className="signatureGrid">
+            {featuredDishes.map((dish) => (
+              <div
+                key={dish.id}
+                className="dishCard"
+                onClick={onGoMenu}
+                role="button"
+                tabIndex={0}
+              >
+                <div
+                  className="dishImg"
+                  style={{ backgroundImage: `url(${dish.image})` }}
+                />
+                <div className="dishBody">
+                  <div className="dishTop">
+                    <span className="dishCategory">{dish.category}</span>
+                    <span className="dishRating">
+                      <Star className="dishStar" />
+                      {dish.rating}
+                    </span>
+                  </div>
+
+                  <h3 className="dishName">{dish.name}</h3>
+
+                  <div className="dishBottom">
+                    <span className="dishPrice">{dish.price}</span>
+                    <button
+                      type="button"
+                      className="dishBtn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onAddToCart?.(dish._raw || dish);
+                      }}
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
                 </div>
-                {r.comment && <p>{r.comment}</p>}
               </div>
             ))}
           </div>
 
-          <form className="review__form" onSubmit={submitReview}>
-            <select
-              className="input"
-              value={rating}
-              onChange={(e) => setRating(Number(e.target.value))}
+          <div className="signatureCta">
+            <button
+              type="button"
+              className="heroBtn heroBtn--fill"
+              onClick={onGoMenu}
             >
-              <option value={5}>5</option>
-              <option value={4}>4</option>
-              <option value={3}>3</option>
-              <option value={2}>2</option>
-              <option value={1}>1</option>
-            </select>
-
-            <input
-              className="input"
-              placeholder="Npr. Izuzetno iskustvo..."
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-            />
-
-            <button className="btn btn--primary" disabled={submitting}>
-              Pošalji recenziju
+              VIEW FULL MENU
+              <ArrowRight className="heroBtn__icon" />
             </button>
-          </form>
+          </div>
+        </Container>
+      </section>
+
+      {/* CTA */}
+      <section className="ctaBand">
+        <Container>
+          <div className="ctaInner">
+            <h2 className="ctaTitle">Ready to Experience ForkFlow?</h2>
+            <p className="ctaText">
+              Book your table now and enjoy an unforgettable dining experience
+            </p>
+            <button
+              type="button"
+              className="ctaBtn"
+              onClick={onOpenReservation}
+            >
+              MAKE A RESERVATION
+              <ArrowRight className="heroBtn__icon" />
+            </button>
+          </div>
+        </Container>
+      </section>
+
+      {/* CONTACT */}
+      <section ref={contactRef} className="contactBand">
+        <Container>
+          <div className="contactHead">
+            <p className="contactEyebrow">CONTACT</p>
+            <h2 className="contactTitle">Stay in touch with the ForkFlow team</h2>
+            <p className="contactSubtitle">
+              Reservations, questions, or catering? Reach out anytime.
+            </p>
+          </div>
+
+          <div className="contactGrid">
+            <div className="contactCard">
+              <div className="contactCard__title">
+                <Clock className="contactIcon" />
+                <span>Opening Hours</span>
+              </div>
+              <div className="contactRows">
+                <div className="contactRow">
+                  <span>Monday - Thursday</span>
+                  <span>12:00 PM - 10:00 PM</span>
+                </div>
+                <div className="contactRow">
+                  <span>Friday - Saturday</span>
+                  <span>12:00 PM - 11:00 PM</span>
+                </div>
+                <div className="contactRow">
+                  <span>Sunday</span>
+                  <span>12:00 PM - 9:00 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="contactCard">
+              <div className="contactCard__title">
+                <Phone className="contactIcon" />
+                <span>Contact Us</span>
+              </div>
+              <div className="contactList">
+                <div className="contactItem">
+                  <Phone className="contactIcon contactIcon--small" />
+                  <div>
+                    <p className="contactItem__main">+387 33 555 401</p>
+                    <p className="contactItem__sub">Quick reservations and questions</p>
+                  </div>
+                </div>
+                <div className="contactItem">
+                  <Phone className="contactIcon contactIcon--small" />
+                  <div>
+                    <p className="contactItem__main">+387 33 555 402</p>
+                    <p className="contactItem__sub">Catering and private events</p>
+                  </div>
+                </div>
+                <div className="contactItem">
+                  <Mail className="contactIcon contactIcon--small" />
+                  <div>
+                    <p className="contactItem__main">reservations@forkflow.com</p>
+                    <p className="contactItem__sub">Email for inquiries and reservations</p>
+                  </div>
+                </div>
+                <div className="contactItem">
+                  <MapPin className="contactIcon contactIcon--small" />
+                  <div>
+                    <p className="contactItem__main">Marsala Tita 21, Sarajevo</p>
+                    <p className="contactItem__sub">City center, parking nearby</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </Container>
       </section>
     </>

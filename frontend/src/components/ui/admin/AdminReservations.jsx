@@ -1,16 +1,33 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { reservationsApi } from "../../../api/reservationsApi.js";
+import "../../../styles/adminLayout.css";
+import "./AdminReservations.css";
 
-// STATUSI usklađeni sa backendom
 const STATUS_LABELS = {
-  pending: "novo",
-  confirmed: "potvrđeno",
-  rejected: "odbijeno",
-  cancelled: "otkazano",
+  pending: "pending",
+  confirmed: "confirmed",
+  rejected: "rejected",
+  cancelled: "cancelled",
 };
 
 const STATUSES = Object.keys(STATUS_LABELS);
+
+const fmtTime = (value) => {
+  if (!value) return "N/A";
+  try {
+    return new Date(value).toLocaleString();
+  } catch {
+    return "N/A";
+  }
+};
+
+const statusTone = (status) => {
+  if (status === "confirmed") return "ok";
+  if (status === "pending") return "info";
+  if (status === "rejected" || status === "cancelled") return "danger";
+  return "info";
+};
 
 export default function AdminReservations() {
   const navigate = useNavigate();
@@ -19,6 +36,8 @@ export default function AdminReservations() {
   const [loading, setLoading] = useState(false);
   const [changingId, setChangingId] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
 
   const load = async () => {
     try {
@@ -26,7 +45,7 @@ export default function AdminReservations() {
       const data = await reservationsApi.list();
       setItems(Array.isArray(data) ? data : []);
     } catch (e) {
-      alert(e?.message || "Greška pri učitavanju rezervacija.");
+      console.error("Reservations load error", e);
     } finally {
       setLoading(false);
     }
@@ -38,14 +57,14 @@ export default function AdminReservations() {
       const updated = await reservationsApi.updateStatus(id, status);
       setItems((prev) => prev.map((r) => (r._id === id ? updated : r)));
     } catch (e) {
-      alert(e?.message || "Greška pri promjeni statusa.");
+      console.error("Status update error", e);
     } finally {
       setChangingId(null);
     }
   };
 
   const deleteReservation = async (id) => {
-    const ok = window.confirm("Da li ste sigurni da želite obrisati ovu rezervaciju?");
+    const ok = window.confirm("Delete this reservation?");
     if (!ok) return;
 
     try {
@@ -53,7 +72,7 @@ export default function AdminReservations() {
       await reservationsApi.delete(id);
       setItems((prev) => prev.filter((r) => r._id !== id));
     } catch (e) {
-      alert(e?.message || "Greška pri brisanju rezervacije.");
+      console.error("Delete error", e);
     } finally {
       setDeletingId(null);
     }
@@ -63,139 +82,250 @@ export default function AdminReservations() {
     load();
   }, []);
 
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return items.filter((r) => {
+      const statusOk = statusFilter === "all" || r.status === statusFilter;
+      if (!statusOk) return false;
+      if (!q) return true;
+      const hay = [
+        r._id,
+        r.name,
+        r.phone,
+        r.note,
+        r.guests,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }, [items, query, statusFilter]);
+
   return (
-    <div style={{ padding: "48px 24px", minHeight: "100vh" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            gap: 12,
-            alignItems: "center",
-          }}
-        >
-          <div>
-            <h1 style={{ margin: 0, fontSize: 30, fontWeight: 900 }}>
-              Rezervacije
-            </h1>
-            <div style={{ color: "var(--muted)", marginTop: 6 }}>
-              Pregled i upravljanje rezervacijama.
+    <div className="adminPage adminReservationsPage">
+      <div className="adminShell">
+        <aside className="adminSidebar">
+          <div className="adminSidebar__brand">
+            <div className="adminBrand adminBrand--sidebar">
+              <span className="adminBrand__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M7 3v7M10 3v7M13 3v7M7 10c0 2.5 2 4 5 4v7M17 3v8"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <div>
+                <div className="adminBrand__text">Admin</div>
+                <div className="adminBrand__sub">Admin Panel</div>
+              </div>
             </div>
           </div>
 
-          <div style={{ display: "flex", gap: 10 }}>
-            <button className="btn" onClick={() => navigate("/admin")}>
-              Nazad
+          <nav className="adminNav">
+            <button
+              className="adminNav__item"
+              type="button"
+              onClick={() => navigate("/admin")}
+            >
+              <span className="adminNav__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M4 13h7V4H4v9Zm9 7h7V11h-7v9ZM13 4v5h7V4h-7ZM4 20h7v-5H4v5Z"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              Dashboard
             </button>
             <button
-              className="btn btn--primary"
-              onClick={load}
-              disabled={loading}
+              className="adminNav__item"
+              type="button"
+              onClick={() => navigate("/admin/orders")}
             >
-              Osvježi
+              <span className="adminNav__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M7 7h10M7 12h10M7 17h6M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              Orders
             </button>
-          </div>
-        </div>
+            <button className="adminNav__item is-active" type="button">
+              <span className="adminNav__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M7 3v4M17 3v4M4 8h16M6 12h4m-4 4h8M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              Reservations
+            </button>
+          </nav>
+        </aside>
 
-        <div style={{ marginTop: 16 }}>
-          {loading && <p>Učitavanje...</p>}
-          {!loading && items.length === 0 && <p>Nema rezervacija.</p>}
-
-          {!loading &&
-            items.map((r) => (
-              <div
-                key={r._id}
-                style={{
-                  border: "1px solid #2a2a2a",
-                  borderRadius: 14,
-                  padding: 14,
-                  marginBottom: 12,
-                  background: "#0f0f0f",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    gap: 12,
-                  }}
+        <main className="adminMain">
+          <div className="adminReservationsShell">
+            <div className="adminReservationsHeader">
+              <div>
+                <h1>Reservations</h1>
+                <p>Reservations management</p>
+              </div>
+              <div className="adminReservationsHeader__actions">
+                <button
+                  className="btn adminBtn"
+                  onClick={load}
+                  disabled={loading}
                 >
-                  <strong>{r.name || "—"}</strong>
-                  <span style={{ opacity: 0.8 }}>
-                    {r.dateTime
-                      ? new Date(r.dateTime).toLocaleString()
-                      : "—"}
+                  Refresh
+                </button>
+              </div>
+            </div>
+
+            <div className="adminReservationsCard">
+              <div className="adminReservationsTools">
+                <label className="adminSearch">
+                  <span className="adminSearch__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M21 21l-4.3-4.3m1.8-4.2a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </span>
-                </div>
-
-                <div
-                  style={{
-                    fontSize: 13,
-                    opacity: 0.8,
-                    marginTop: 4,
-                  }}
-                >
-                  {r.phone || "—"} ·{" "}
-                  {r.guests ? `${r.guests} osobe` : "—"}
-                </div>
-
-                {r.note && (
-                  <div
-                    style={{
-                      marginTop: 8,
-                      color: "var(--muted)",
-                      fontSize: 13,
-                    }}
-                  >
-                    Napomena: {r.note}
-                  </div>
-                )}
-
-                <div
-                  style={{
-                    marginTop: 10,
-                    display: "flex",
-                    gap: 10,
-                  }}
-                >
+                  <input
+                    type="text"
+                    placeholder="Search reservations..."
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                  />
+                </label>
+                <div className="adminFilter">
+                  <span className="adminFilter__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M4 5h16l-6 7v5l-4 2v-7L4 5Z"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
                   <select
-                    value={r.status || "pending"}
-                    disabled={changingId === r._id}
-                    onChange={(e) =>
-                      changeStatus(r._id, e.target.value)
-                    }
-                    style={{
-                      flex: 1,
-                      padding: "10px 12px",
-                      borderRadius: 10,
-                      background: "#111",
-                      color: "#fff",
-                      border: "1px solid #2a2a2a",
-                    }}
+                    value={statusFilter}
+                    onChange={(e) => setStatusFilter(e.target.value)}
                   >
+                    <option value="all">All</option>
                     {STATUSES.map((s) => (
                       <option key={s} value={s}>
                         {STATUS_LABELS[s]}
                       </option>
                     ))}
                   </select>
-
-                  <button
-                    className="btn"
-                    onClick={() => deleteReservation(r._id)}
-                    disabled={deletingId === r._id}
-                    style={{
-                      background: "#2a0f0f",
-                      borderColor: "#552222",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {deletingId === r._id ? "Brišem..." : "Obriši"}
-                  </button>
                 </div>
               </div>
-            ))}
-        </div>
+
+              <div className="adminReservationsTable">
+                <div className="adminReservationsRow adminReservationsRow--head">
+                  <div>Reservation ID</div>
+                  <div>Guest</div>
+                  <div>Details</div>
+                  <div>Status</div>
+                  <div>Time</div>
+                  <div>Action</div>
+                </div>
+
+                {loading && (
+                  <div className="adminReservationsEmpty">Loading...</div>
+                )}
+                {!loading && filtered.length === 0 && (
+                  <div className="adminReservationsEmpty">No reservations.</div>
+                )}
+
+                {!loading &&
+                  filtered.map((r) => {
+                    const isDeleting = deletingId === r._id;
+                    return (
+                      <div className="adminReservationsRow" key={r._id}>
+                        <div className="adminReservationsId">
+                          #{String(r._id || "").slice(-4)}
+                        </div>
+                        <div className="adminReservationsGuest">
+                          {r.name || "Unknown"}
+                        </div>
+                        <div className="adminReservationsDetails">
+                          {r.phone || "N/A"} •{" "}
+                          {r.guests ? `${r.guests} guests` : "N/A"}
+                        </div>
+                        <div>
+                          <div
+                            className={`adminBadge adminBadge--${statusTone(
+                              r.status
+                            )}`}
+                          >
+                            {STATUS_LABELS[r.status] || "pending"}
+                          </div>
+                          <select
+                            className="adminStatusSelect"
+                            value={r.status || "pending"}
+                            disabled={changingId === r._id}
+                            onChange={(e) =>
+                              changeStatus(r._id, e.target.value)
+                            }
+                          >
+                            {STATUSES.map((s) => (
+                              <option key={s} value={s}>
+                                {STATUS_LABELS[s]}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="adminReservationsTime">
+                          {fmtTime(r.dateTime)}
+                        </div>
+                        <div>
+                          <button
+                            className="adminActionBtn"
+                            onClick={() => deleteReservation(r._id)}
+                            disabled={isDeleting}
+                            title="Delete reservation"
+                          >
+                            {isDeleting ? "..." : "Delete"}
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+          </div>
+        </main>
       </div>
     </div>
   );

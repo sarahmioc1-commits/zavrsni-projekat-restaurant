@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Modal from "../Modal.jsx";
+import "./AddToCartModal.css";
 
 export default function AddToCartModal({ open, item, onClose, onConfirm }) {
   const [qty, setQty] = useState(1);
@@ -51,56 +52,58 @@ export default function AddToCartModal({ open, item, onClose, onConfirm }) {
       subtitle={`Ukupno: ${total.toFixed(2)} KM`}
       onClose={onClose}
     >
-      <div style={{ display: "grid", gap: 12 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <label style={{ minWidth: 70 }}>Količina</label>
+      <div className="atc">
+        <div className="atc-row">
+          <label className="atc-label" htmlFor="atc-qty">
+            Quantity
+          </label>
           <input
+            id="atc-qty"
             type="number"
             min={1}
             value={qty}
             onChange={(e) => setQty(Math.max(1, Number(e.target.value || 1)))}
-            style={{ width: 90 }}
+            className="input atc-input"
           />
         </div>
 
         {hasAddons && (
-          <div style={{ display: "grid", gap: 8 }}>
-            <div style={{ fontWeight: 600 }}>Prilozi</div>
-            <div style={{ display: "grid", gap: 8 }}>
+          <div className="atc-block">
+          <div className="atc-title">Add-ons</div>
+            <div className="atc-addons">
               {item.addons.map((a) => (
-                <label
-                  key={a.name}
-                  style={{ display: "flex", alignItems: "center", gap: 10 }}
-                >
+                <label key={a.name} className="atc-addon">
                   <input
+                    className="atc-check"
                     type="checkbox"
                     checked={!!selected[a.name]}
                     onChange={() => toggleAddon(a.name)}
                   />
-                  <span style={{ flex: 1 }}>{a.name}</span>
-                  <span>{Number(a.price || 0).toFixed(2)} KM</span>
+                  <span className="atc-addon__name">{a.name}</span>
+                  <span className="atc-price">{Number(a.price || 0).toFixed(2)} KM</span>
                 </label>
               ))}
             </div>
           </div>
         )}
 
-        <div style={{ display: "grid", gap: 6 }}>
-          <div style={{ fontWeight: 600 }}>Napomena / alergije</div>
+        <div className="atc-block">
+          <div className="atc-title">Notes / allergies</div>
           <textarea
             rows={3}
-            placeholder="Npr. bez luka, alergija na orašaste plodove, bez sosa..."
+            placeholder="e.g. no onion, nut allergy, no sauce..."
             value={note}
             onChange={(e) => setNote(e.target.value)}
+            className="input atc-textarea"
           />
         </div>
 
-        <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
+        <div className="atc-actions">
           <button className="btn" onClick={onClose}>
-            Odustani
+            Cancel
           </button>
           <button className="btn btn--primary" onClick={submit}>
-            Dodaj u korpu
+            Add to cart
           </button>
         </div>
       </div>

@@ -1,0 +1,204 @@
+.adminOrdersPage {
+  min-height: 100vh;
+}
+
+.adminOrdersShell {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.adminOrdersHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.adminOrdersHeader h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.adminOrdersHeader p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.adminOrdersHeader__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.adminOrdersCard {
+  margin-top: 26px;
+  border-radius: 20px;
+  background: rgba(18, 18, 18, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.adminOrdersTools {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.adminSearch {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.adminSearch__icon {
+  width: 18px;
+  height: 18px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.adminSearch__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.adminSearch input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+}
+
+.adminFilter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.adminFilter__icon {
+  width: 18px;
+  height: 18px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.adminFilter__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.adminFilter select {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+}
+
+.adminOrdersTable {
+  padding: 8px 0 16px;
+}
+
+.adminOrdersRow {
+  display: grid;
+  grid-template-columns: 110px 150px 1fr 90px 140px 140px 90px;
+  gap: 12px;
+  padding: 12px 16px;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.adminOrdersRow--head {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.adminOrdersId {
+  color: #ff9f1a;
+  font-weight: 800;
+}
+
+.adminOrdersItems {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.adminOrdersTotal {
+  font-weight: 800;
+}
+
+.adminOrdersTime {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.adminStatusSelect {
+  margin-top: 6px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.adminActionBtn {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff;
+  cursor: pointer;
+}
+
+.adminActionBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.adminOrdersEmpty {
+  padding: 18px;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .adminOrdersRow {
+    grid-template-columns: 90px 120px 1fr 80px 120px 120px 80px;
+  }
+}
+
+@media (max-width: 760px) {
+  .adminOrdersTools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .adminOrdersRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .adminOrdersRow--head {
+    display: none;
+  }
+
+  .adminOrdersRow > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
